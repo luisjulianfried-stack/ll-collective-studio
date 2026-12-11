@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { Lines } from '@/components/lines';
 
 const services = [
@@ -34,9 +33,6 @@ export function Services() {
       <span className="eyebrow reveal">Leistungen</span>
       <Lines lines={['Vier Bereiche.', <em key="e">Ein Ziel.</em>]}/>
       <p className="reveal">Sichtbarkeit, die sich auszahlt. Wir verbinden Strategie, Content, Kampagnen und Webdesign – damit Ihre Marke überall gleich stark auftritt.</p>
-      <figure className="vx-media img-reveal">
-        <div className="vx-img" data-parallax="-0.06"><Image src="/possibilities/brand-strategy.webp" alt="" fill unoptimized sizes="(max-width: 1000px) 100vw, 40vw"/></div>
-      </figure>
     </div>
     <ol className="vx-list">
       {services.map(s => <li className="vx-item reveal" key={s.number}>

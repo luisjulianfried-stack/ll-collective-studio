@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 
 // Fließender Seiden-Hintergrund für den Hero, übernommen aus der LeMatcha-Demo
-// und auf die Studio-Farben (Burgunder, Braun, ein Hauch Olive, Creme) umgestellt.
+// und auf die Studio-Farben umgestellt (hell: Greige, Taupe, Mokka, Stein).
 const vertex = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const fragmentFor = (light: boolean) => [
   'precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;',
@@ -15,11 +15,11 @@ const fragmentFor = (light: boolean) => [
   'vec2 w=vec2(fbm(p*1.3+2.6*q+vec2(1.7,9.2)+T*1.4),fbm(p*1.3+2.6*q+vec2(8.3,2.8)-T));',
   'float f=fbm(p*1.3+2.8*w);',
   ...(light ? [
-    // Helle Variante: Creme mit kräftigen Burgunder-, Umbra- und Olivbahnen und hellem Glanz.
-    'vec3 base=vec3(.92,.86,.79),taupe=vec3(.70,.57,.48),umber=vec3(.30,.17,.13),wine=vec3(.50,.08,.15),olive=vec3(.30,.35,.14),pearl=vec3(1.,.98,.95);',
+    // Helle Variante: Greige mit Taupe-, Mokka- und Steinbahnen und warm-weißem Glanz (kein Rosa).
+    'vec3 base=vec3(.88,.85,.81),taupe=vec3(.62,.57,.52),umber=vec3(.27,.22,.19),wine=vec3(.40,.32,.27),olive=vec3(.45,.43,.38),pearl=vec3(.97,.96,.93);',
     'vec3 c=mix(base,taupe,smoothstep(.3,.8,f));',
     'c=mix(c,umber,smoothstep(.5,.92,f*length(w)*1.25)*.8);',
-    'c=mix(c,wine,smoothstep(.32,.85,q.y)*smoothstep(.28,.8,f)*.97);',
+    'c=mix(c,wine,smoothstep(.32,.85,q.y)*smoothstep(.28,.8,f)*.85);',
     'c=mix(c,olive,smoothstep(.5,.95,q.x)*smoothstep(.35,.8,f)*smoothstep(.6,.3,q.y)*.95);',
     'float sheen=pow(smoothstep(.45,1.,f*1.1),2.2);c=mix(c,pearl,sheen*.75);',
     'c*=1.-.12*pow(length(uv-vec2(.5,.55)),1.6);',
