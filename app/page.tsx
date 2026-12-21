@@ -1,94 +1,68 @@
 import type { Metadata } from 'next';
-export const metadata: Metadata = { alternates: { canonical: '/' } };
 import Image from 'next/image';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { Navigation } from '@/components/navigation';
-import { ProjectGallery } from '@/components/project-gallery';
-import { Services } from '@/components/services';
+import { WebsiteShowcase } from '@/components/website-showcase';
+import { showcases } from '@/lib/showcases';
 import { site } from '@/lib/site';
-import { Motion } from '@/components/motion';
 import { Footer } from '@/components/footer';
-import { Welcome } from '@/components/welcome';
-import { HeroSilk } from '@/components/hero-silk';
 import { ContactForm } from '@/components/contact-form';
-import { Lines } from '@/components/lines';
 
-const pillars = [
-  ['Klare Strategie,', 'spürbare Wirkung'],
-  ['Persönlich betreut,', 'ohne Umwege'],
-  ['Alles aus einer Hand,', 'aus München'],
+export const metadata: Metadata = { alternates: { canonical: '/' } };
+
+const services = [
+  ['Strategie', 'Marken- und Wettbewerbsanalyse, Positionierung, Zielgruppen und eine klare Content-Strategie.'],
+  ['Social Media & Content', 'Instagram, TikTok und LinkedIn: Redaktionsplanung, Community, Foto, Video und Reels.'],
+  ['Kampagnen & Werbung', 'Kampagnenidee, Creatives, Meta & Google Ads, Events und Aktionen inklusive Auswertung.'],
+  ['Webdesign & Branding', 'Websites, Landingpages, Logo und Corporate Design, mobil optimiert mit SEO-Grundlagen.'],
 ];
-
 const steps = [
-  ['01', 'Gespräch', 'Wir klären Ziel, Umfang und Zeitplan.'],
-  ['02', 'Umsetzung', 'Content, Kampagnen und Website aus einer Hand.'],
-  ['03', 'Wachstum', 'Ergebnisse messen und laufend verbessern.'],
+  ['Gespräch', 'Wir klären Ihre Ziele, den Umfang und den Zeitplan.'],
+  ['Umsetzung', 'Wir entwickeln und gestalten die passenden Maßnahmen.'],
+  ['Wachstum', 'Wir werten Ergebnisse aus und verbessern, was wirkt.'],
 ];
 
 export default function Home() {
-  return <><Welcome/><Navigation/><main>
-    <section className="hx" id="top">
-      <div className="hx-media" aria-hidden="true"><HeroSilk tone="light"/></div>
-      <div className="hx-content">
-        <span className="eyebrow hx-eyebrow">LL Collective Studio</span>
-        <h1 className="hx-title">
-          <span className="ln"><span>Ihre Kunden scrollen.</span></span>{' '}
-          <span className="ln"><span><em>Wir bringen sie zum Stoppen.</em></span></span>
-        </h1>
-        <div className="hx-copy">
-          <p className="hx-lead">Zwei Marketing-Studenten aus München, selbst täglich dort unterwegs, wo Ihre Kunden scrollen. Wir machen Ihre Marke zu dem Moment, bei dem sie hängen bleiben.</p>
-          <div className="hx-actions">
-            <a className="btn btn-dark btn-small" href="#contact">Projekt anfragen <ArrowUpRight size={14} strokeWidth={1.5}/></a>
-            <a className="text-link" href="#work">Projekte ansehen <ArrowDown size={14} strokeWidth={1.5}/></a>
+  return <div className="editorial">
+    <Navigation />
+    <main>
+      <section id="top" className="ed-hero">
+        <Image src="/possibilities/campaign-planning.webp" alt="" fill priority unoptimized className="ed-hero-image"/>
+        <div className="ed-hero-content">
+          <div className="ed-hero-meta"><span>Independent Creative Studio</span><span>Munich · Germany</span></div>
+          <h1>WHERE STRATEGY<br className="ed-desktop-break"/> MEETS<br/> CREATIVITY<span>.</span></h1>
+          <div className="ed-hero-bottom">
+            <p>Wir verbinden Strategie und Gestaltung. Für Marken, die nicht einfach sichtbar sein, sondern im Kopf bleiben wollen.</p>
+            <a className="ed-cta" href="#work">Unsere Projekte <ArrowDown size={18}/></a>
           </div>
-          <ul className="ix-pillars">{pillars.map(([a, b]) => <li key={a}>{a}<br/>{b}</li>)}</ul>
+          <div className="ed-hero-strip"><span>Strategie</span><span>Content & Social Media</span><span>Kampagnen</span><span>Webdesign & Branding</span></div>
         </div>
-      </div>
-    </section>
-
-    <div className="tx" aria-hidden="true">
-      <span className="tx-line"/>
-    </div>
-
-    <Services/>
-    <ProjectGallery/>
-
-    <section id="about" className="sx">
-      <div className="sx-copy section-pad">
-        <span className="eyebrow reveal">Über uns</span>
-        <Lines lines={['Junges Team.', <em key="e">Frischer Blick.</em>]}/>
-        <div className="sx-text reveal">
-          <p>Hinter LL Collective Studio stehen Luis Fried und Leander Ballhausen – zwei Marketing-Studenten aus München. Wir haben das Studio gegründet, weil wir täglich sehen, wie viel gute Unternehmen online verschenken: starke Produkte, aber ein Auftritt, der niemandem auffällt.</p>
-          <p>Wir kennen die Kanäle, auf denen Ihre Kunden heute unterwegs sind, aus eigener Erfahrung. Was wir im Studium über Strategie und Markenführung lernen, setzen wir direkt in der Praxis um – für Gastronomie, Beauty und lokale Marken, die mehr aus sich machen wollen.</p>
-          <p>Bei uns gibt es keine Weiterreichung an Junior-Teams und keine langen Abstimmungsschleifen. Sie sprechen immer direkt mit uns beiden, von der ersten Idee bis zum fertigen Ergebnis – persönlich, schnell und mit echtem Interesse an Ihrem Erfolg.</p>
+      </section>
+      <section id="about" className="ed-about ed-pad">
+        <div className="ed-about-copy">
+          <div className="ed-label">Das Studio / München</div>
+          <h2>NICHT EINFACH<br/>NOCH EINE<br/>AGENTUR.</h2>
+          <p>Wir sind Luis Fried und Leander Ballhausen. Zwei angehende Marketingkommunikationskaufleute, die Strategie und kreative Umsetzung zusammenbringen. Persönlich, direkt und mit dem Blick für das, was Ihre Marke besonders macht.</p>
+          <a className="ed-link" href="#contact">Lernen wir uns kennen <ArrowUpRight size={17}/></a>
         </div>
-        <div className="sx-founders reveal"><div><span>Co-Founder</span><strong>Luis Fried</strong></div><div><span>Co-Founder</span><strong>Leander Ballhausen</strong></div></div>
-      </div>
-      <figure className="sx-media sx-seal img-reveal">
-        <div className="sx-disc" data-parallax="-0.05"><Image src="/media/ll-silber.webp" alt="Silbernes Signet von LL Collective Studio mit eingeprägtem LL-Monogramm" width={866} height={866} unoptimized sizes="(max-width: 1000px) 80vw, 40vw"/></div>
-        <figcaption>LL Collective Studio · Signet</figcaption>
-      </figure>
-    </section>
-
-    <section id="process" className="px section-pad">
-      <div className="px-head">
-        <span className="eyebrow reveal">So läuft es ab</span>
-        <Lines lines={['Drei Schritte.', <em key="e">Ein klarer Weg.</em>]}/>
-      </div>
-      <ol>{steps.map(([n, title, text], i) => <li className="reveal" style={{ ['--d' as string]: i }} key={n}><span className="px-num">{n}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
-    </section>
-
-    <section id="contact" className="cx section-pad">
-      <div className="cx-inner">
-        <span className="eyebrow reveal">Kontakt</span>
-        <Lines lines={['Bereit für einen', <em key="e">starken Auftritt?</em>]}/>
-        <p className="reveal">Schreiben Sie uns kurz, worum es geht – wir melden uns mit einem ersten Vorschlag.</p>
-        <div className="cx-actions reveal">
-          <span>Oder direkt per E-Mail</span>
-          <a className="cx-mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <div className="ed-about-art">
+          <div className="ed-about-main"><Image src="/possibilities/content-production.webp" alt="Konzeptbild einer Content-Produktion im Studio" fill unoptimized sizes="(max-width: 760px) 90vw, 45vw"/></div>
+          <div className="ed-about-small"><Image src="/media/ll-silber.webp" alt="Silbernes LL Collective Signet" fill unoptimized sizes="200px"/></div>
+          <div className="ed-caption">LL Collective Studio · Kreative Arbeit</div>
         </div>
-      </div>
-      <div className="cx-form reveal"><ContactForm/></div>
-    </section>
-  </main><Footer/><Motion/></>;
+      </section>
+      <div className="ed-banner" aria-label="Unser Ansatz"><span>STRATEGY.</span><span>CREATIVITY.</span><span>IMPACT.</span></div>
+      <section id="work" className="ed-work ed-pad">
+        <div className="ed-sectionhead"><div><div className="ed-label">Portfolio / Konzeptarbeiten</div><h2>SELECTED WORK.</h2></div><p>Vier digitale Markenwelten. Entworfen und umgesetzt als interaktive Konzept-Demos von LL Collective Studio.</p></div>
+        <div className="ed-work-grid">{showcases.map((project,i)=><article key={project.slug}><WebsiteShowcase project={project} index={i} total={showcases.length}/></article>)}</div>
+      </section>
+      <section id="services" className="ed-services">
+        <div className="ed-services-art"><Image src="/possibilities/brand-strategy.webp" alt="Konzeptbild für visuelle Markenstrategie" fill unoptimized sizes="(max-width: 760px) 100vw, 50vw"/><div><div className="ed-label">Was wir tun</div><h2>IDEAS<br/>INTO<br/>IMPACT.</h2></div></div>
+        <div className="ed-services-list">{services.map(([title,desc],i)=><article key={title}><span className="ed-no">{String(i+1).padStart(2,'0')}</span><div><h3>{title}</h3><p>{desc}</p><a className="ed-link" href="#contact">Projekt besprechen <ArrowUpRight size={15}/></a></div></article>)}</div>
+      </section>
+      <section id="process" className="ed-process ed-pad"><div className="ed-label">Unser Vorgehen</div><h2>GUTE ARBEIT BEGINNT<br/>MIT EINEM PLAN.</h2><ol>{steps.map(([title,desc],i)=><li key={title}><span>{String(i+1).padStart(2,'0')}</span><h3>{title}</h3><p>{desc}</p></li>)}</ol></section>
+      <section id="contact" className="ed-contact ed-pad"><div><div className="ed-label">Ihr nächstes Projekt</div><h2>LET&apos;S<br/>TALK.</h2><p>Erzählen Sie uns von Ihrer Idee. Wir freuen uns auf den Austausch.</p><a href={`mailto:${site.email}`} className="ed-link">{site.email} <ArrowUpRight size={17}/></a></div><div className="cx-form"><ContactForm/></div></section>
+    </main>
+    <Footer/>
+  </div>;
 }
