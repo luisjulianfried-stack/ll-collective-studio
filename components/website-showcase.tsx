@@ -46,7 +46,32 @@ function DemoModal({ project, onClose }: { project: ShowcaseProject; onClose: ()
   );
 }
 
-export function WebsiteShowcase({ project, index, total }: { project: ShowcaseProject; index: number; total: number }) {
+function ProjectArt({ project }: { project: ShowcaseProject }) {
+  if (project.slug === 'architektur') return <div className="pj-art pj-art-villa" aria-hidden="true">
+    <div className="pj-villa-meta"><span>VILLA SERENA</span><span>ARCHITEKTUR / KONZEPT</span></div>
+    <div className="pj-villa-copy"><span>ARCHITEKTUR, NEU GEDACHT.</span><strong>Räume für ein<br/>Leben mit<br/>Anspruch.</strong></div>
+    <svg className="pj-villa-linework" viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round"><path d="M22 257L22 133L169 77L376 157L376 258M22 257L169 196L376 258M169 77V196M53 125V245M85 112V231M116 101V218M145 90V206M169 77L169 51L376 133V157M169 51L22 109V133M22 109L169 51M169 105L376 183M169 134L376 211M169 164L376 240M217 124V210M270 145V227M324 166V245"/><path d="M0 278L169 206L399 277M0 299L169 228L399 299M48 279L168 227L350 279M34 281L143 281L211 312L101 312M0 321H400" opacity=".65"/></g></svg>
+    <span className="pj-art-foot">RAUM. FORM. IDENTITÄT.</span>
+  </div>;
+  if (project.slug === 'lematcha') return <div className="pj-art pj-art-matcha" aria-hidden="true">
+    <div className="pj-art-meta"><span>LEMATCHA</span><span>BRAND EXPERIENCE</span></div>
+    <div className="pj-matcha-copy"><strong>Die Ruhe<br/>des Grüns.</strong><span>Matcha Limonade · Konzept</span></div>
+    <div className="pj-can pj-matcha-can"><span>Le<br/>Matcha<span className="pj-can-dot">.</span></span><i>SPARKLING<br/>MATCHA</i><small>330 ML</small></div>
+    <div className="pj-matcha-orbit" />
+  </div>;
+  if (project.slug === 'eclat') return <div className="pj-art pj-art-eclat" aria-hidden="true">
+    <div className="pj-art-meta"><span>ÉCLAT®</span><span>ENERGY / CONCEPT</span></div>
+    <div className="pj-eclat-type">ÉCLAT<span>.</span></div><div className="pj-can pj-eclat-can pj-eclat-one"><span>ÉCLAT</span><i>ENERGY</i><small>APPLE RHUBARB</small></div><div className="pj-can pj-eclat-can pj-eclat-two"><span>ÉCLAT</span><i>ENERGY</i><small>APPLE RHUBARB</small></div>
+    <span className="pj-art-foot">APPLE RHUBARB / 3D BRAND EXPERIENCE</span>
+  </div>;
+  return <div className="pj-art pj-art-oliva" aria-hidden="true">
+    <div className="pj-art-meta"><span>CASA OLIVA</span><span>RISTORANTE ITALIANO</span></div>
+    <div className="pj-oliva-copy"><span>LA CUCINA ITALIANA.</span><strong>Gute Abende<br/>beginnen<br/>bei Tisch.</strong><small>Webdesign / Gastronomie</small></div>
+    <div className="pj-oliva-mark"><div><span>CASA</span><i>Oliva</i><span>RISTORANTE</span></div></div>
+  </div>;
+}
+
+export function WebsiteShowcase({ project, index, total, typographic = false }: { project: ShowcaseProject; index: number; total: number; typographic?: boolean }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const pointer = useRef<number | null>(null);
@@ -61,7 +86,7 @@ export function WebsiteShowcase({ project, index, total }: { project: ShowcasePr
     <button
       ref={trigger}
       type="button"
-      className="pj-preview"
+      className={`pj-preview${typographic ? ` pj-typographic pj-${project.slug}` : ""}`}
       aria-haspopup="dialog"
       onPointerDown={e => { pointer.current = e.clientX; }}
       onClick={e => {
@@ -70,7 +95,7 @@ export function WebsiteShowcase({ project, index, total }: { project: ShowcasePr
         if (!moved) setOpen(true);
       }}
     >
-      <Image src={project.preview} alt={project.previewAlt} fill unoptimized sizes="(max-width: 700px) 86vw, 760px" className="pj-image"/>
+      {typographic ? <ProjectArt project={project}/> : <Image src={project.preview} alt={project.previewAlt} fill unoptimized sizes="(max-width: 700px) 86vw, 760px" className="pj-image"/>}
       <span className="pj-cta">Live-Demo öffnen <ArrowUpRight size={15} strokeWidth={1.5}/></span>
     </button>
     <div className="pj-info">
