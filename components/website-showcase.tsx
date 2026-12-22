@@ -46,7 +46,7 @@ function DemoModal({ project, onClose }: { project: ShowcaseProject; onClose: ()
   );
 }
 
-export function WebsiteShowcase({ project, index, total }: { project: ShowcaseProject; index: number; total: number }) {
+export function WebsiteShowcase({ project, index, total, typographic = false }: { project: ShowcaseProject; index: number; total: number; typographic?: boolean }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const pointer = useRef<number | null>(null);
@@ -61,7 +61,7 @@ export function WebsiteShowcase({ project, index, total }: { project: ShowcasePr
     <button
       ref={trigger}
       type="button"
-      className="pj-preview"
+      className={`pj-preview${typographic ? ` pj-typographic pj-${project.slug}` : ""}`}
       aria-haspopup="dialog"
       onPointerDown={e => { pointer.current = e.clientX; }}
       onClick={e => {
@@ -70,7 +70,7 @@ export function WebsiteShowcase({ project, index, total }: { project: ShowcasePr
         if (!moved) setOpen(true);
       }}
     >
-      <Image src={project.preview} alt={project.previewAlt} fill unoptimized sizes="(max-width: 700px) 86vw, 760px" className="pj-image"/>
+      {typographic ? <div className="pj-type-art"><span>LL COLLECTIVE STUDIO / CONCEPT</span><strong>{project.title.split(" – ")[0]}</strong><span>{project.category}</span></div> : <Image src={project.preview} alt={project.previewAlt} fill unoptimized sizes="(max-width: 700px) 86vw, 760px" className="pj-image"/>}
       <span className="pj-cta">Live-Demo öffnen <ArrowUpRight size={15} strokeWidth={1.5}/></span>
     </button>
     <div className="pj-info">
