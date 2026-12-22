@@ -71,7 +71,7 @@ export default function Home() {
         <div className="ed-service-rows">{services.map(([title,desc],i)=><article key={title}><span className="ed-service-number">{String(i+1).padStart(2,'0')}</span><h3>{title}</h3><p>{desc}</p><a className="ed-service-go" href="#contact" aria-label={`Projekt besprechen: ${title}`}><ArrowUpRight size={26}/></a></article>)}</div>
       </section>
       <section id="work" className="ed-work ed-work-featured ed-pad">
-        <div className="ed-sectionhead"><div><div className="ed-label">Portfolio / Konzeptarbeiten</div><h2>SELECTED WORK.</h2></div><p>Vier eigenständige digitale Markenwelten. Entdecken Sie unsere interaktiven Konzept-Demos und erleben Sie die Gestaltung direkt.</p></div>
+        <div className="ed-sectionhead"><div><div className="ed-label">Portfolio / Kundenprojekte & Konzeptarbeiten</div><h2>SELECTED WORK.</h2></div><p>Echte Kundenarbeit und digitale Markenwelten. Entdecken Sie unser Projekt für Skrabal sowie drei interaktive Konzept-Demos.</p></div>
         <div className="ed-work-grid">{showcases.map((project,i)=><article key={project.slug}><WebsiteShowcase project={project} index={i} total={showcases.length} framed/></article>)}</div>
       </section>
       <section id="contact" className="ed-contact ed-pad"><div><div className="ed-label">Ihr nächstes Projekt</div><h2>LET&apos;S<br/>TALK.</h2><p>Erzählen Sie uns von Ihrer Idee. Wir freuen uns auf den Austausch.</p><a href={`mailto:${site.email}`} className="ed-link">{site.email} <ArrowUpRight size={17}/></a></div><div className="cx-form"><ContactForm/></div></section>

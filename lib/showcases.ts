@@ -5,6 +5,7 @@
  */
 export type ShowcaseProject = {
   slug: string;
+  kind?: 'client';
   title: string;
   category: string;
   chromeLabel: string;
@@ -28,15 +29,16 @@ export const showcases: ShowcaseProject[] = [
     note: 'Konzept-Demo von LL Collective Studio für das fiktive Architektur- und Bauunternehmen Villa Serena. Visualisierungen und Inhalte sind Beispiele, kein Kundenprojekt.',
   },
   {
-    slug: 'lematcha',
-    title: 'LeMatcha – Matcha Limonade',
-    category: 'BRANDING & PRODUKT',
-    chromeLabel: 'LEMATCHA / KONZEPT-DEMO',
-    demoUrl: '/showcase/lematcha/',
-    preview: '/showcase/lematcha-preview.webp',
-    previewAlt: 'Startseite der Produkt-Website „LeMatcha“: dunkelgrüner Hero mit Seidenschimmer und Matcha-Limonade in der Glasdose.',
-    features: ['Markenauftritt', 'Scroll-Animation', 'Mobil optimiert'],
-    note: 'Konzept-Demo von LL Collective Studio für die fiktive Getränkemarke LeMatcha. Produkt, Sorten und Preise sind Beispiele, die Vorbestellung speichert nichts – kein Kundenprojekt.',
+    slug: 'skrabal',
+    kind: 'client',
+    title: 'Skrabal – Schulbus & Fahrdienst',
+    category: 'WEBDESIGN & PERSONENBEFÖRDERUNG',
+    chromeLabel: 'SKRABAL / KUNDENPROJEKT',
+    demoUrl: 'https://skrabal-schulbus.de/',
+    preview: '/showcase/skrabal-preview.webp',
+    previewAlt: 'Startseite der Website der Skrabal GmbH & Co. KG.',
+    features: ['Webdesign', 'Unternehmensauftritt', 'Mobil optimiert'],
+    note: 'Website für die Skrabal GmbH & Co. KG in Grünwald – ein Kundenprojekt von LL Collective Studio.',
   },
   {
     slug: 'eclat',

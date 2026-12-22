@@ -832,6 +832,7 @@ html:not(.js) .welcome-screen,.intro-skip .welcome-screen{display:none}
 /* Selected Work: show the actual website, not invented product artwork. */
 .ed-work-featured .pj-preview.pj-framed{background:#dcd8ce;aspect-ratio:auto;height:auto;display:flex;flex-direction:column;text-align:left;overflow:hidden}
 .ed-work-featured .pj-preview.pj-lematcha{background:#b4bd9b!important}
+.ed-work-featured .pj-preview.pj-skrabal{background:#c9d6de!important}
 .ed-work-featured .pj-preview.pj-eclat{background:#c9b0c7!important}
 .ed-work-featured .pj-preview.pj-casa-oliva{background:#ceba9b!important}
 .pj-stage{width:100%;padding:clamp(16px,2.1vw,30px) clamp(14px,2vw,28px) 14px;display:flex;flex-direction:column;justify-content:center;gap:14px}

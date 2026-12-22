@@ -57,11 +57,24 @@ export function WebsiteShowcase({ project, index, total, framed = false }: { pro
     requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
   }, []);
 
+  const isClient = project.kind === 'client';
+  const previewClass = `pj-preview${framed ? ` pj-framed pj-${project.slug}` : ""}`;
+  const previewContent = <>
+      {framed ? <div className="pj-stage">
+        <div className="pj-screen">
+          <div className="pj-screen-bar" aria-hidden="true"><span className="pj-screen-controls"><i/><i/><i/></span><span>{project.slug === 'architektur' ? 'villa serena' : project.slug.replace('-', ' ')} / website</span><span className="pj-screen-live">●</span></div>
+          <div className="pj-screen-content"><Image src={project.preview} alt={project.previewAlt} fill unoptimized sizes="(max-width: 700px) 82vw, 650px" className="pj-image"/></div>
+        </div>
+        <div className="pj-stage-caption" aria-hidden="true"><span>INTERACTIVE WEBSITE</span><span>{isClient ? 'CLIENT PROJECT' : 'CONCEPT'} / {pad(index + 1)}</span></div>
+      </div> : <Image src={project.preview} alt={project.previewAlt} fill unoptimized sizes="(max-width: 700px) 86vw, 760px" className="pj-image"/>}
+      <span className="pj-cta">{isClient ? 'Website öffnen' : 'Live-Demo öffnen'} <ArrowUpRight size={15} strokeWidth={1.5}/></span>
+  </>;
+
   return <div className="pj">
-    <button
+    {isClient ? <a className={previewClass} href={project.demoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Website von ${project.title} öffnen (neuer Tab)`}>{previewContent}</a> : <button
       ref={trigger}
       type="button"
-      className={`pj-preview${framed ? ` pj-framed pj-${project.slug}` : ""}`}
+      className={previewClass}
       aria-haspopup="dialog"
       onPointerDown={e => { pointer.current = e.clientX; }}
       onClick={e => {
@@ -70,23 +83,16 @@ export function WebsiteShowcase({ project, index, total, framed = false }: { pro
         if (!moved) setOpen(true);
       }}
     >
-      {framed ? <div className="pj-stage">
-        <div className="pj-screen">
-          <div className="pj-screen-bar" aria-hidden="true"><span className="pj-screen-controls"><i/><i/><i/></span><span>{project.slug === 'architektur' ? 'villa serena' : project.slug.replace('-', ' ')} / website</span><span className="pj-screen-live">●</span></div>
-          <div className="pj-screen-content"><Image src={project.preview} alt={project.previewAlt} fill unoptimized sizes="(max-width: 700px) 82vw, 650px" className="pj-image"/></div>
-        </div>
-        <div className="pj-stage-caption" aria-hidden="true"><span>INTERACTIVE WEBSITE</span><span>CONCEPT / {pad(index + 1)}</span></div>
-      </div> : <Image src={project.preview} alt={project.previewAlt} fill unoptimized sizes="(max-width: 700px) 86vw, 760px" className="pj-image"/>}
-      <span className="pj-cta">Live-Demo öffnen <ArrowUpRight size={15} strokeWidth={1.5}/></span>
-    </button>
+      {previewContent}
+    </button>}
     <div className="pj-info">
       <span className="pj-index">{pad(index + 1)} <i>/ {pad(total)}</i></span>
       <div>
         <span className="eyebrow">{project.category}</span>
         <h3>{project.title}</h3>
-        <p className="pj-features">Konzept-Demo · {project.features.map((f, i) => <Fragment key={f}>{i > 0 && ' · '}{f}</Fragment>)}</p>
+        <p className="pj-features">{isClient ? 'Kundenprojekt' : 'Konzept-Demo'} · {project.features.map((f, i) => <Fragment key={f}>{i > 0 && ' · '}{f}</Fragment>)}</p>
       </div>
     </div>
-    {open && <DemoModal project={project} onClose={close}/>}
+    {!isClient && open && <DemoModal project={project} onClose={close}/>}
   </div>;
 }
