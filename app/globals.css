@@ -848,3 +848,15 @@ html:not(.js) .welcome-screen,.intro-skip .welcome-screen{display:none}
 .ed-work-featured .pj-preview.pj-framed:hover .pj-cta,.ed-work-featured .pj-preview.pj-framed:focus-visible .pj-cta{background:var(--ed-yellow);color:#151515}
 @media(min-width:701px){.ed-work-featured .ed-work-grid>article:nth-child(2){padding-top:clamp(15px,4vw,60px)}.ed-work-featured .ed-work-grid>article:nth-child(3){padding-top:clamp(15px,2.5vw,36px)}}
 @media(max-width:700px){.pj-stage{padding:12px 12px 9px;gap:10px}.pj-stage-caption{font-size:7.5px}.pj-screen-bar{height:21px;font-size:8px}.ed-work-featured .pj-preview.pj-framed .pj-cta{padding:12px;font-size:9px}}
+
+/* New portrait hero and a smaller third motif in the colour spread. */
+.ed-brand-hero .ed-hero-visual{background:#c9c6c1}
+.ed-brand-hero .ed-hero-visual img{object-position:center 50%}
+.ed-colour-collage .ed-collage-box{grid-area:4/3/7/7}
+.ed-colour-collage .ed-collage-lemon{grid-area:5/1/7/3;z-index:3;box-shadow:0 6px 16px #0002}
+@media(max-width:700px){
+ .ed-brand-hero .ed-hero-visual{aspect-ratio:1.04}
+ .ed-colour-collage .ed-collage-box{grid-area:5/2/10/4}
+ .ed-colour-collage .ed-collage-lemon{grid-area:7/1/10/3;border:3px solid #e5e3df}
+ .ed-colour-collage .ed-collage-box figcaption{bottom:auto;top:0;left:auto;right:0}
+}

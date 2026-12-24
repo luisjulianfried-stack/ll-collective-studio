@@ -33,8 +33,8 @@ export default function Home() {
           <div className="ed-hero-strip"><span>Strategie</span><span>Content & Social Media</span><span>Kampagnen</span><span>Webdesign & Branding</span></div>
         </div>
         <div className="ed-hero-visual">
-          <Image src="/studio/editorial/lemons.webp" alt="Gelbe Zitronen mit LL Collective Studio Schriftzug" fill priority unoptimized sizes="(max-width: 700px) 100vw, 48vw"/>
-          <span className="ed-visual-tag">LL / Studio Visuals</span>
+          <Image src="/studio/editorial/colour-board.webp" alt="Gebürstete Metallplatte mit blauen, grünen und roten Produktmotiven" fill priority unoptimized sizes="(max-width: 700px) 100vw, 48vw"/>
+          <span className="ed-visual-tag">Visual Inspiration</span>
         </div>
       </section>
       <section id="about" className="ed-about ed-pad">
@@ -53,8 +53,9 @@ export default function Home() {
           <div className="ed-colour-collage">
             <figure className="ed-collage-img ed-collage-cup"><Image src="/studio/editorial/cups.webp" alt="Gelbe LL Collective Studio Becher" fill unoptimized sizes="(max-width: 700px) 40vw, 30vw"/><figcaption>Identity / LL</figcaption></figure>
             <figure className="ed-collage-img ed-collage-box"><Image src="/studio/editorial/boxes.webp" alt="Gelbe LL Collective Studio Verpackungen" fill unoptimized sizes="(max-width: 700px) 40vw, 26vw"/><figcaption>Packaging / LL</figcaption></figure>
+            <figure className="ed-collage-img ed-collage-lemon"><Image src="/studio/editorial/lemons.webp" alt="Gelbe Zitronen mit LL Collective Studio Schriftzug" fill unoptimized sizes="(max-width: 700px) 25vw, 16vw"/><figcaption>Colour / LL</figcaption></figure>
             <div className="ed-colour-accent" aria-hidden="true"><small>LL / 01</small><span>MAKE<br/>IT<br/>BOLD<span>.</span></span><i>COLOUR / IDENTITY</i></div>
-            <div className="ed-collage-type ed-collage-type-colour"><span>VISUAL NOTE 01</span><strong>COLOUR<br/>IS A<br/>STATEMENT<span>.</span></strong></div>
+            <div className="ed-collage-type ed-collage-type-colour"><span>VISUAL NOTE 01</span><strong>COLOUR <br/>IS A <br/>STATEMENT<span>.</span></strong></div>
           </div>
           <div className="ed-material-heading"><span>02 / MATERIAL MATTERS</span><h3>NOT JUST<br/>A SURFACE.</h3><span>Texture. Light. Detail.</span></div>
           <div className="ed-material-collage">
