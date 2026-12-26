@@ -71,7 +71,7 @@ export function ContactForm() {
     </div>
     <label>Nachricht *<textarea name="message" rows={5} required maxLength={5000} placeholder="Worum geht es, und bis wann soll es fertig sein?"/></label>
     <input type="checkbox" name="botcheck" className="cf-trap" tabIndex={-1} autoComplete="off" aria-hidden="true"/>
-    <label className="cf-check"><input type="checkbox" required/><span>Ich habe die <Link href="/datenschutz">Datenschutzerklärung</Link> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden. *</span></label>
+    <label className="cf-check"><input type="checkbox" required/><span>Ich habe die <Link href="/datenschutz">Datenschutzerklärung</Link> zur Kenntnis genommen. Meine Angaben werden zur Bearbeitung der Anfrage verarbeitet. *</span></label>
     <div className="cf-bottom">
       <button className="btn btn-dark" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Wird gesendet …' : 'Anfrage senden'} <ArrowUpRight size={16} strokeWidth={1.5}/></button>
       <p className="cf-status" role="alert">{status === 'error' && <>Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie direkt an <a href={`mailto:${site.email}`}>{site.email}</a>.</>}</p>

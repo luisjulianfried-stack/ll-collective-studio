@@ -40,7 +40,7 @@ function DemoModal({ project, onClose }: { project: ShowcaseProject; onClose: ()
         {!loaded && <div className="demo-modal-loading" aria-hidden="true"><span/>Demo wird geladen</div>}
         <iframe src={project.demoUrl} title={`${project.title} – interaktive Konzept-Demo`} onLoad={() => setLoaded(true)}/>
       </div>
-      <p className="demo-modal-note">{project.note}</p>
+      <p className="demo-modal-note">{project.note} <span> · <a href="/impressum" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>Impressum</a> · <a href="/datenschutz" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>Datenschutz</a></span></p>
     </div>,
     document.body,
   );

@@ -14,8 +14,8 @@ export default function Datenschutz() {
       <span className="eyebrow">Rechtliches · 02</span>
       <h1>Datenschutz<span>.</span></h1>
       <div className="legal-content">
-        <h2>1. Verantwortlicher</h2>
-        <p>Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+        <h2>1. Verantwortliche</h2>
+        <p>Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) sind:</p>
         <p>LL Collective Studio<br />
           Luis Fried und Leander Ballhausen<br />
           Edelweißstraße 10, 82031 Grünwald, Deutschland<br />
@@ -24,7 +24,7 @@ export default function Datenschutz() {
         <p>Ein Datenschutzbeauftragter ist nicht benannt, da hierzu keine gesetzliche Pflicht besteht.</p>
 
         <h2>2. Überblick</h2>
-        <p>Diese Website ist eine statische Informationsseite. Sie verwendet keine Cookies, keine Analyse- oder Marketingdienste, und keine Social-Media-Plugins. Schriften, Bilder, Videos und die gezeigten Konzept-Demos werden vom selben Server ausgeliefert wie die Website selbst; Inhalte von Drittanbietern werden nicht nachgeladen. Nur wenn Sie unser Kontaktformular absenden, werden Ihre Angaben an den Formulardienst Web3Forms übermittelt (siehe Abschnitt 7).</p>
+        <p>Die Hauptwebsite ist eine statische Informationsseite. Sie bindet keine Analyse- oder Marketingdienste und keine Social-Media-Plugins ein. Schriften, Bilder, Videos und die drei im aktuellen Portfolio verlinkten Konzept-Demos werden lokal ausgeliefert. Erst beim Absenden des Kontaktformulars werden Ihre Angaben an den Formulardienst Web3Forms übermittelt (Abschnitt 7). Für die Konzept-Demos gelten ergänzend die Informationen in Abschnitt 11.</p>
 
         <h2>3. Hosting und Server-Logdateien</h2>
         <p>Die Website wird über GitHub Pages bereitgestellt. Anbieter ist die GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Zur Auslieferung setzt GitHub ein Content Delivery Network ein.</p>
@@ -35,20 +35,19 @@ export default function Datenschutz() {
         <h2>4. SSL- bzw. TLS-Verschlüsselung</h2>
         <p>Diese Website nutzt eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie an „https://“ in der Adresszeile Ihres Browsers.</p>
 
-        <h2>5. Speicherung im Browser (Session Storage)</h2>
-        <p>Beim ersten Aufruf der Startseite wird eine kurze Eröffnungsanimation gezeigt. Damit sie innerhalb derselben Sitzung nicht erneut erscheint, legen wir im Session Storage Ihres Browsers den Eintrag „ll-welcome-seen“ mit dem Wert „1“ ab. Der Eintrag enthält keine personenbezogenen Daten, wird nicht an uns oder Dritte übermittelt und wird automatisch gelöscht, sobald Sie den Browser-Tab schließen.</p>
-        <p>Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG, da die Speicherung für die von Ihnen aufgerufene Darstellung der Website erforderlich ist. Sie können die Speicherung jederzeit über die Einstellungen Ihres Browsers verhindern; die Website bleibt vollständig nutzbar.</p>
+        <h2>5. Cookies und Browserspeicher</h2>
+        <p>Wir setzen auf der Hauptwebsite keine Analyse-, Marketing- oder sonstigen eigenen Cookies ein. Die frühere Speicherung zur Steuerung einer Eröffnungsanimation wird nicht mehr verwendet. Für die Navigation und Darstellung werden keine eigenen Kennungen im Local Storage oder Session Storage angelegt oder ausgelesen.</p>
 
         <h2>6. Kontakt per E-Mail oder Telefon</h2>
         <p>Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben (zum Beispiel Name, E-Mail-Adresse, Telefonnummer und den Inhalt Ihrer Anfrage), um Ihr Anliegen zu bearbeiten.</p>
         <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage mit einem Vertrag oder der Anbahnung eines Vertrags zusammenhängt. In allen anderen Fällen ist Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der Beantwortung der an uns gerichteten Anfragen.</p>
-        <p>Für unser E-Mail-Postfach nutzen wir Gmail. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei kann eine Übermittlung an die Google LLC in den USA erfolgen, die nach dem EU-US Data Privacy Framework zertifiziert ist (Art. 45 DSGVO).</p>
+        <p>Für unser E-Mail-Postfach nutzen wir Gmail. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei kann eine Übermittlung an die Google LLC in den USA erfolgen, die nach dem EU-US Data Privacy Framework zertifiziert ist (Art. 45 DSGVO). Weitere Informationen finden Sie in der <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noreferrer">Datenschutzerklärung von Google</a>.</p>
         <p>Wir löschen Ihre Anfrage, sobald sie abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Für Geschäftsbriefe gelten insbesondere die Aufbewahrungsfristen nach § 257 HGB und § 147 AO.</p>
 
         <h2>7. Kontaktformular (Web3Forms)</h2>
         <p>Wenn Sie uns über das Kontaktformular schreiben, verarbeiten wir Ihre Angaben aus dem Formular (Name, E-Mail-Adresse, optional Unternehmen und Anliegen sowie Ihre Nachricht), um Ihre Anfrage zu bearbeiten. Pflichtfelder sind mit * gekennzeichnet.</p>
-        <p>Für den Versand nutzen wir den Dienst Web3Forms, betrieben von Web3Creative mit Sitz in Indien. Beim Absenden werden Ihre Angaben zusammen mit technischen Verbindungsdaten (insbesondere Ihrer IP-Adresse) an Web3Forms übertragen und von dort als E-Mail an unser Postfach weitergeleitet. Web3Forms setzt dafür eigene Dienstleister ein (unter anderem Amazon Web Services, Hetzner und Cloudflare) und speichert die übermittelten Formulardaten nach eigenen Angaben bis zu drei Jahre. Dabei werden Daten in Länder außerhalb der EU übermittelt, für die kein Angemessenheitsbeschluss besteht; die Übermittlung erfolgt auf Grundlage der Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO), die Bestandteil des Auftragsverarbeitungsvertrags von Web3Forms sind. Näheres finden Sie in der <a href="https://web3forms.com/privacy" target="_blank" rel="noreferrer">Datenschutzerklärung</a> und im <a href="https://web3forms.com/dpa" target="_blank" rel="noreferrer">Auftragsverarbeitungsvertrag</a> von Web3Forms.</p>
-        <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage mit einem Vertrag oder der Anbahnung eines Vertrags zusammenhängt, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse an der Beantwortung von Anfragen). Für die weitere Bearbeitung und Löschung gilt Abschnitt 6 entsprechend. Wenn Sie den Weg über Web3Forms nicht nutzen möchten, können Sie uns jederzeit direkt per E-Mail schreiben.</p>
+        <p>Für den Versand nutzen wir den Dienst Web3Forms, betrieben von Web3Creative mit Sitz in Indien. Beim Absenden werden Ihre Angaben zusammen mit technischen Verbindungsdaten (insbesondere IP-Adresse, Browserinformationen, Zeitpunkt und gegebenenfalls Referrer) an Web3Forms übertragen und als E-Mail an unser Postfach weitergeleitet. Web3Forms setzt für diese Funktionen unter anderem Amazon Web Services, Hetzner und Cloudflare ein. Zur Spamabwehr können IP-Adresse und E-Mail-Adresse nach Angaben des Anbieters auch durch CleanTalk oder Akismet verarbeitet werden. Formulareinsendungen werden nach Angaben des Anbieters standardmäßig nach drei Jahren automatisch gelöscht; eine kürzere Speicherdauer oder frühere Löschung ist möglich. Die Kopie in unserem E-Mail-Postfach unterliegt den in Abschnitt 6 genannten Löschregeln. Dabei werden Daten in Länder außerhalb der EU übermittelt, für die kein Angemessenheitsbeschluss besteht; die Übermittlung erfolgt auf Grundlage der Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO), die Bestandteil des Auftragsverarbeitungsvertrags von Web3Forms sind. Näheres finden Sie in der <a href="https://web3forms.com/privacy" target="_blank" rel="noreferrer">Datenschutzerklärung</a> und im <a href="https://web3forms.com/dpa" target="_blank" rel="noreferrer">Auftragsverarbeitungsvertrag</a> von Web3Forms.</p>
+        <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage mit einem Vertrag oder der Anbahnung eines Vertrags zusammenhängt, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse an der Beantwortung von Anfragen). Für die weitere Bearbeitung und Löschung gilt Abschnitt 6 entsprechend. Wenn Sie den Weg über Web3Forms nicht nutzen möchten, können Sie uns jederzeit direkt per E-Mail schreiben. Bitte übermitteln Sie über das Kontaktformular keine besonders sensiblen personenbezogenen Daten. Die Bestätigung der Kenntnisnahme der Datenschutzhinweise ist keine Einwilligung in zusätzliche Datenverarbeitungen.</p>
 
         <h2>8. Links zu sozialen Netzwerken</h2>
         <p>Auf unser Instagram-Profil verweisen wir lediglich mit einem einfachen Link. Beim Aufruf unserer Website werden dadurch keine Daten an Instagram übermittelt. Erst wenn Sie den Link anklicken, gelangen Sie zum Angebot der Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland. Dort gilt deren Datenschutzerklärung.</p>
@@ -61,7 +60,10 @@ export default function Datenschutz() {
         <h2>10. Pflicht zur Bereitstellung und automatisierte Entscheidungen</h2>
         <p>Sie sind nicht verpflichtet, uns personenbezogene Daten bereitzustellen. Ohne die technisch übermittelten Verbindungsdaten kann die Website jedoch nicht angezeigt werden, und ohne Kontaktdaten können wir Ihre Anfrage nicht beantworten. Eine automatisierte Entscheidungsfindung einschließlich Profiling findet nicht statt.</p>
 
-        <p className="legal-note">Stand: Oktober 2026</p>
+        <h2>11. Interaktive Konzept-Demos</h2>
+        <p>Villa Serena, ÉCLAT und Casa Oliva sind fiktive Gestaltungsbeispiele von LL Collective Studio. Die Vorschauen verwenden lokal bereitgestellte Schriften und Medien und sind keine eigenständigen kommerziellen Angebote. Der technische Abruf wird wie in Abschnitt 3 beschrieben verarbeitet. Das Beispiel-Kontaktformular in Villa Serena bereitet die Eingaben ausschließlich im Browser als Textdatei vor; es sendet keine Daten an uns oder ein anderes Unternehmen. Die übrigen interaktiven Funktionen der Demos dienen nur der Illustration; es finden keine echten Bestellungen oder Reservierungen statt.</p>
+        <p>Auch die ältere, nicht mehr im Portfolio verlinkte LeMatcha-Demo ist ein fiktives Gestaltungsbeispiel. Ihre Schriften werden lokal bereitgestellt. Das demonstrierte Newsletter-Formular prüft die Eingabe ausschließlich im Browser; weder Versand noch Speicherung der eingegebenen E-Mail-Adresse erfolgen.</p>
+        <p className="legal-note">Stand: Dezember 2026</p>
       </div>
     </main>
     <Footer />

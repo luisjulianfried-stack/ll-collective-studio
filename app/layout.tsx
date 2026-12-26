@@ -15,9 +15,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#f4efe7' };
 
-// Läuft vor dem ersten Zeichnen: markiert, dass JavaScript aktiv ist (erst dann
-// starten Einblend-Animationen), und ob die Eröffnung übersprungen wird.
-const boot = `(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('ll-welcome-seen')==='1'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro-skip')}catch(e){}})();`;
+// Markiert aktives JavaScript; keine Speicherung oder Auslese im Browserspeicher.
+const boot = `(function(){var d=document.documentElement;d.classList.add('js');try{if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro-skip')}catch(e){}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="de" suppressHydrationWarning>
